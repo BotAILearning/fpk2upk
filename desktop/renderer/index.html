@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>fpk 转 upk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>飞牛 fpk → 绿联 upk</h1>
+  <p class="sub">把飞牛 NAS 的应用安装包，转成绿联 NAS 能装的 upk。不用懂代码，按默认规则自动处理。</p>
+
+  <div id="drop" class="drop">
+    <p id="dropText">把 .fpk 文件拖到这里<br>或者点这里选择文件</p>
+  </div>
+
+  <div class="row">
+    <span class="label">输出到</span>
+    <span id="outputDir" class="path"></span>
+    <button id="chooseOutput" class="ghost">换一个文件夹</button>
+  </div>
+
+  <button id="convert" class="primary" disabled>转换</button>
+  <p id="status" class="status"></p>
+
+  <div id="result" class="result" hidden>
+    <p id="resultText"></p>
+    <button id="openFolder" class="ghost">打开输出文件夹</button>
+  </div>
+
+  <details id="reportBox" hidden>
+    <summary>转换报告（哪些功能能用、哪些降级了）</summary>
+    <pre id="report"></pre>
+  </details>
+
+  <p class="foot">第一次转换会从绿联官网下载打包工具 ugcli（约 20MB，只下一次）。
+  转好的 upk 在绿联应用中心里手动安装。</p>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
